@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa Constelação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTILOS GERAIS --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden; /* Impede a rolagem */
+            font-family: 'Quicksand', sans-serif;
+            background: #000;
+            color: #fff;
+        }
+
+        /* --- CÉU ESTRELADO --- */
+        #sky {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            overflow: hidden;
+        }
+
+        /* --- CABEÇALHO --- */
+        header {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 10;
+            pointer-events: none; /* Não interfere com os cliques nas estrelas */
+        }
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+        header p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-top: 5px;
+        }
+
+        /* --- ESTRELAS --- */
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+        }
+
+        .star:hover {
+            transform: scale(1.5);
+            box-shadow: 0 0 20px #fff, 0 0 40px #fff;
+        }
+
+        /* --- ESTRELAS DE FUNDO (NÃO CLICÁVEIS) --- */
+        .bg-star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* --- MODAL DA MEMÓRIA --- */
+        .modal {
+            display: none; /* Escondido por padrão */
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.4s;
+        }
+
+        .modal-content {
+            background-color: #1a1a2e;
+            padding: 30px 40px;
+            border-radius: 15px;
+            border: 1px solid #444;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            animation: slideIn 0.5s;
+        }
+
+        .modal-content h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #f0b27a;
+            margin-top: 0;
+        }
+
+        .modal-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #ddd;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: -20px;
+            margin-right: -25px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #fff;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.5rem; }
+            header p { font-size: 1rem; }
+            .modal-content { padding: 20px 25px; margin: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <main id="sky">
+        <header>
+            <!-- >>> PERSONALIZE AQUI O TÍTULO E SUBTÍTULO <<< -->
+            <h1>Nossa Constelação</h1>
+            <p>Clique nas estrelas para relembrar nossos momentos</p>
+        </header>
+        
+        <!-- As estrelas serão inseridas aqui pelo JavaScript -->
+    </main>
+
+    <!-- Janela Modal para exibir as memórias -->
+    <div id="memory-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="memory-title"></h2>
+            <p id="memory-description"></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // >>> PERSONALIZE AQUI AS SUAS MEMÓRIAS (ESTRELAS) <<< 
+            // Cada objeto é uma estrela. Você pode adicionar quantas quiser.
+            // 'top' e 'left' definem a posição da estrela no céu (em %).
+            // 'size' define o tamanho da estrela (em pixels).
+            const memories = [
+                {
+                    title: "O Início de Tudo",
+                    description: "A primeira vez que nos vimos. Uma estrela pequena que brilhava com a promessa do que estava por vir. O começo da nossa galáxia.",
+                    top: "25%",
+                    left: "15%",
+                    size: "8px"
+                },
+                {
+                    title: "Nosso Primeiro Beijo",
+                    description: "Uma explosão de luz. O momento em que duas estrelas colidiram e criaram uma supernova de sentimentos. Inesquecível.",
+                    top: "40%",
+                    left: "70%",
+                    size: "12px"
+                },
+                {
+                    title: "07/06/2025",
+                    description: "Admito que estava nervoso, mas eu realmente sentia que apartir dalí, precisaria estar ao seu lado pra sempre.",
+                    top: "65%",
+                    left: "30%",
+                    size: "10px"
+                },
+                {
+                    title: "O Dia da Risada",
+                    description: "Uma estrela cintilante que brilha com a energia da sua felicidade. Lembro-me do som da sua risada como a melodia mais bonita do cosmos.",
+                    top: "80%",
+                    left: "60%",
+                    size: "9px"
+                },
+                {
+                    title: "Eu te Amo",
+                    description: "A estrela mais brilhante do nosso céu. Três palavras que se tornaram o centro gravitacional do nosso universo.",
+                    top: "50%",
+                    left: "45%",
+                    size: "15px"
+                },
+                {
+                    title: "Nosso Futuro",
+                    description: "Uma estrela distante, mas que brilha com uma luz forte e promissora. Mal posso para explorar este universo ao seu lado, para sempre.",
+                    top: "20%",
+                    left: "80%",
+                    size: "11px"
+                }
+            ];
+
+            const sky = document.getElementById('sky');
+            const modal = document.getElementById('memory-modal');
+            const modalTitle = document.getElementById('memory-title');
+            const modalDescription = document.getElementById('memory-description');
+            const closeBtn = document.querySelector('.close-btn');
+
+            // Função para criar as estrelas de memória
+            function createMemoryStars() {
+                memories.forEach(memory => {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    star.style.top = memory.top;
+                    star.style.left = memory.left;
+                    star.style.width = memory.size;
+                    star.style.height = memory.size;
+                    
+                    star.addEventListener('click', () => {
+                        modalTitle.innerText = memory.title;
+                        modalDescription.innerText = memory.description;
+                        modal.style.display = 'flex';
+                    });
+                    
+                    sky.appendChild(star);
+                });
+            }
+
+            // Função para criar as estrelas de fundo (decoração)
+            function createBackgroundStars() {
+                for (let i = 0; i < 100; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'bg-star';
+                    star.style.top = `${Math.random() * 100}%`;
+                    star.style.left = `${Math.random() * 100}%`;
+                    const size = Math.random() * 2 + 'px';
+                    star.style.width = size;
+                    star.style.height = size;
+                    star.style.animationDelay = `${Math.random() * 3}s`;
+                    sky.appendChild(star);
+                }
+            }
+
+            // Evento para fechar o modal
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            // Fecha o modal se clicar fora do conteúdo
+            window.addEventListener('click', (event) => {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            // Inicializa o céu
+            createBackgroundStars();
+            createMemoryStars();
+
+        });
+    </script>
+
+</body>
+</html>
